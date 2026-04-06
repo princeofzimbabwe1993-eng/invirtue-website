@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | InVirtue FZC</title>
+    <meta name="description" content="Learn about InVirtue FZC - E-commerce veterans who've built and scaled brands from zero to millions.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000;
+            --white: #fff;
+            --gray: #888;
+            --gray-dark: #333;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .gradient-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .blob-1 {
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            top: -200px;
+            right: -200px;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            bottom: -150px;
+            left: -150px;
+            animation-delay: -7s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(50px, -50px) scale(1.1);
+            }
+            50% {
+                transform: translate(-30px, 30px) scale(0.95);
+            }
+            75% {
+                transform: translate(-50px, -30px) scale(1.05);
+            }
+        }
+
+        /* Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--white);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: particleFloat 15s ease-in-out infinite;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translateY(-100px) translateX(50px);
+                opacity: 0.1;
+            }
+        }
+
+        /* Corner Brackets */
+        .corner-brackets {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .bracket {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .bracket-tl {
+            top: 20px;
+            left: 20px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .bracket-tr {
+            top: 20px;
+            right: 20px;
+            border-left: none;
+            border-bottom: none;
+        }
+
+        .bracket-bl {
+            bottom: 20px;
+            left: 20px;
+            border-right: none;
+            border-top: none;
+        }
+
+        .bracket-br {
+            bottom: 20px;
+            right: 20px;
+            border-left: none;
+            border-top: none;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, transparent 100%);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .logo a {
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .logo span {
+            opacity: 0.5;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            opacity: 1;
+        }
+
+        /* Main Content */
+        main {
+            position: relative;
+            z-index: 10;
+            padding: 150px 50px 100px;
+        }
+
+        .page-header {
+            max-width: 800px;
+            margin-bottom: 100px;
+        }
+
+        .page-label {
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.5;
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 500;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            letter-spacing: -1px;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            opacity: 0.7;
+            line-height: 1.8;
+        }
+
+        /* Story Section */
+        .story-section {
+            max-width: 900px;
+            margin-bottom: 100px;
+        }
+
+        .story-section h2 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 30px;
+            letter-spacing: -0.5px;
+        }
+
+        .story-section p {
+            font-size: 1.05rem;
+            font-weight: 300;
+            opacity: 0.7;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .story-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Expertise Grid */
+        .expertise-section {
+            margin-bottom: 100px;
+        }
+
+        .section-title {
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.5;
+            margin-bottom: 50px;
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+        }
+
+        .expertise-item {
+            padding: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .expertise-item:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .expertise-item h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .expertise-item p {
+            font-size: 0.9rem;
+            opacity: 0.5;
+            line-height: 1.6;
+        }
+
+        /* Values Section */
+        .values-section {
+            padding: 80px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 100px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 60px;
+            max-width: 1000px;
+        }
+
+        .value-item h3 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .value-item p {
+            font-size: 0.95rem;
+            font-weight: 300;
+            opacity: 0.6;
+            line-height: 1.7;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .cta-section h2 {
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            font-weight: 400;
+            margin-bottom: 35px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 40px;
+            border: 1px solid var(--white);
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .cta-button:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        /* Footer */
+        footer {
+            position: relative;
+            z-index: 10;
+            padding: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.85rem;
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .footer-copy {
+            font-size: 0.8rem;
+            opacity: 0.3;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px 25px;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--black);
+                flex-direction: column;
+                padding: 30px 25px;
+                gap: 25px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            main {
+                padding: 120px 25px 80px;
+            }
+
+            .page-header {
+                margin-bottom: 60px;
+            }
+
+            .story-section,
+            .expertise-section {
+                margin-bottom: 60px;
+            }
+
+            .values-section {
+                padding: 50px 0;
+                margin-bottom: 60px;
+            }
+
+            .values-grid {
+                gap: 40px;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 30px;
+                padding: 40px 25px;
+                text-align: center;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 25px;
+            }
+
+            .bracket {
+                width: 25px;
+                height: 25px;
+            }
+
+            .bracket-tl, .bracket-bl {
+                left: 10px;
+            }
+
+            .bracket-tr, .bracket-br {
+                right: 10px;
+            }
+
+            .bracket-tl, .bracket-tr {
+                top: 10px;
+            }
+
+            .bracket-bl, .bracket-br {
+                bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <div class="gradient-blob blob-1"></div>
+        <div class="gradient-blob blob-2"></div>
+    </div>
+
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Corner Brackets -->
+    <div class="corner-brackets">
+        <div class="bracket bracket-tl"></div>
+        <div class="bracket bracket-tr"></div>
+        <div class="bracket bracket-bl"></div>
+        <div class="bracket bracket-br"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo"><a href="index.html">InVirtue<span>.</span></a></div>
+        <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Page Header -->
+        <div class="page-header">
+            <p class="page-label">About Us</p>
+            <h1>We don't consult from textbooks. We've built this.</h1>
+            <p>InVirtue FZC is a UAE-based e-commerce advisory firm founded by operators who've scaled brands from zero to millions. Everything we know, we learned by doing.</p>
+        </div>
+
+        <!-- Story Section -->
+        <div class="story-section">
+            <h2>Our Story</h2>
+            <p>Before we advised anyone, we were in the trenches. Building brands. Running ads at 3 AM. Negotiating with suppliers. Figuring out why conversion rates dropped on a Tuesday.</p>
+            <p>We've felt the weight of inventory that won't move. The rush of a campaign that explodes. The grind of optimizing every touchpoint until the numbers finally work.</p>
+            <p>That experience isn't something you can learn from a course. It's earned. And now, we bring that hard-won knowledge to founders who want to skip the painful lessons and move straight to growth.</p>
+        </div>
+
+        <!-- Expertise Section -->
+        <div class="expertise-section">
+            <p class="section-title">Our Expertise</p>
+            <div class="expertise-grid">
+                <div class="expertise-item">
+                    <h3>Direct Response Marketing</h3>
+                    <p>Campaigns that convert, not just impress.</p>
+                </div>
+                <div class="expertise-item">
+                    <h3>Product-Market Fit</h3>
+                    <p>Finding the positioning that resonates.</p>
+                </div>
+                <div class="expertise-item">
+                    <h3>Business Strategy</h3>
+                    <p>Architecture for scalable growth.</p>
+                </div>
+                <div class="expertise-item">
+                    <h3>Email Marketing</h3>
+                    <p>Retention and lifecycle optimization.</p>
+                </div>
+                <div class="expertise-item">
+                    <h3>Meta & Facebook Ads</h3>
+                    <p>Performance acquisition at scale.</p>
+                </div>
+                <div class="expertise-item">
+                    <h3>Omni-Channel Marketing</h3>
+                    <p>Unified presence across every touchpoint.</p>
+                </div>
+                <div class="expertise-item">
+                    <h3>Amazon Marketing</h3>
+                    <p>Marketplace dominance and visibility.</p>
+                </div>
+                <div class="expertise-item">
+                    <h3>Supply Chain Infrastructure</h3>
+                    <p>Logistics that support rapid scaling.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Values Section -->
+        <div class="values-section">
+            <p class="section-title">How We Work</p>
+            <div class="values-grid">
+                <div class="value-item">
+                    <h3>Operators, Not Theorists</h3>
+                    <p>Every recommendation comes from real experience. We've made the mistakes so you don't have to.</p>
+                </div>
+                <div class="value-item">
+                    <h3>Partnership, Not Service</h3>
+                    <p>We succeed when you succeed. Our interests are aligned with your growth.</p>
+                </div>
+                <div class="value-item">
+                    <h3>Clarity Over Complexity</h3>
+                    <p>E-commerce is complicated enough. We cut through the noise to what actually moves the needle.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2>Ready to accelerate your growth?</h2>
+            <a href="https://calendly.com/marek-bednar/30min" class="cta-button" target="_blank">Schedule a Discovery Call</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://calendly.com/marek-bednar/30min" target="_blank">Book a Call</a></li>
+        </ul>
+        <p class="footer-copy">© 2024 InVirtue FZC. UAE.</p>
+    </footer>
+
+    <script>
+        // Generate particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
